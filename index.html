@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olusanya Poultry Farm | Ultra-Luxury Livestock</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --chocolate: #2D1B14;
+            --gold: #D4AF37;
+            --cream: #FDFBF7;
+            --white: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--cream); color: var(--chocolate); overflow-x: hidden; line-height: 1.6; }
+
+        /* --- Navigation --- */
+        header {
+            background: rgba(45, 27, 20, 0.98);
+            padding: 1rem 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo h1 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.6rem; letter-spacing: 1px; }
+        .logo p { font-style: italic; color: var(--white); font-size: 0.75rem; opacity: 0.9; }
+
+        nav ul { display: flex; list-style: none; gap: 2.5rem; }
+        nav a { text-decoration: none; color: var(--white); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; transition: var(--transition); }
+        nav a:hover { color: var(--gold); }
+
+        .cart-trigger { background: none; border: none; color: var(--gold); font-size: 1.3rem; cursor: pointer; position: relative; }
+        #cart-count { position: absolute; top: -8px; right: -12px; background: var(--white); color: var(--chocolate); font-size: 0.7rem; height: 18px; width: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+        /* --- Hero --- */
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: white; overflow: hidden; }
+        .hero-slideshow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .slide { position: absolute; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 2s ease-in-out; transform: scale(1.1); }
+        .slide.active { opacity: 1; transform: scale(1); transition: transform 8s linear, opacity 2s ease-in-out; }
+
+        .hero-content { background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); padding: 3rem; border: 1px solid var(--gold); }
+        .hero h2 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 1rem; }
+        .cta-btn { background: var(--gold); color: var(--chocolate); padding: 1.2rem 3.5rem; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; display: inline-block; transition: var(--transition); border: none; cursor: pointer; }
+        .cta-btn:hover { background: var(--white); transform: translateY(-5px); }
+
+        /* --- Products --- */
+        .section-padding { padding: 8rem 8%; }
+        .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 4rem; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 3px; background: var(--gold); margin: 15px auto; }
+
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; }
+        .product-card { background: var(--white); box-shadow: 0 15px 45px rgba(0,0,0,0.05); transition: var(--transition); opacity: 0; transform: translateY(40px); }
+        .product-card.reveal { opacity: 1; transform: translateY(0); }
+        .product-card:hover { transform: translateY(-15px); }
+
+        .product-img-wrapper { width: 100%; height: 280px; overflow: hidden; }
+        .product-img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .product-card:hover .product-img { transform: scale(1.1); }
+
+        .product-info { padding: 2rem; text-align: center; }
+        .product-info h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .price { color: var(--gold); font-weight: 600; font-size: 1.2rem; display: block; margin-bottom: 1rem; }
+        .add-btn { width: 100%; padding: 0.8rem; background: transparent; border: 1px solid var(--chocolate); color: var(--chocolate); text-transform: uppercase; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .add-btn:hover { background: var(--chocolate); color: var(--gold); }
+
+        /* --- Cart Sidebar --- */
+        #cart-sidebar { position: fixed; right: -100%; top: 0; width: 380px; height: 100vh; background: var(--white); z-index: 1100; box-shadow: -10px 0 50px rgba(0,0,0,0.1); transition: 0.5s; padding: 2rem; display: flex; flex-direction: column; }
+        #cart-sidebar.open { right: 0; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #eee; }
+
+        /* --- Contact --- */
+        .contact-box { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; background: var(--white); padding: 4rem; }
+        .status-tag { display: inline-block; padding: 5px 15px; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 1rem; }
+        .open-tag { background: #f0fdf4; color: #166534; }
+        .closed-tag { background: #fef2f2; color: #991b1b; }
+
+        /* --- Footer --- */
+        footer { background: var(--chocolate); color: var(--white); padding: 4rem 8%; text-align: center; }
+
+        .whatsapp-link { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; text-decoration: none; z-index: 1000; }
+
+        @media (max-width: 768px) { .contact-box { grid-template-columns: 1fr; } #cart-sidebar { width: 100%; } .hero h2 { font-size: 2.5rem; } nav ul { display: none; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>OLUSANYA</h1>
+            <p>Dealers in all livestock products</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Collection</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="cart-trigger" onclick="toggleCart()">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-slideshow">
+            <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1516467508483-a7212febe31a?q=80&w=2070&auto=format&fit=crop')"></div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1546445317-29f4545e9d53?q=80&w=2070&auto=format&fit=crop')"></div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1594142394528-98e829367833?q=80&w=2070&auto=format&fit=crop')"></div>
+        </div>
+        <div class="hero-content">
+            <h2>Luxury Farm Selection</h2>
+            <p style="letter-spacing: 5px; text-transform: uppercase;">Pure • Organic • Premium</p>
+            <br>
+            <a href="#products" class="cta-btn">Shop Now</a>
+        </div>
+    </section>
+
+    <section class="section-padding" id="products">
+        <h2 class="section-title">Premium Catalog</h2>
+        <div class="product-grid" id="product-list"></div>
+    </section>
+
+    <div id="cart-sidebar">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+            <h3 style="font-family:'Playfair Display'; font-size:1.8rem;">Your Basket</h3>
+            <button onclick="toggleCart()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">×</button>
+        </div>
+        <div id="cart-items-container" style="flex-grow:1; overflow-y:auto;"></div>
+        <div style="border-top: 1px solid #ddd; padding-top: 2rem;">
+            <div style="display:flex; justify-content:space-between; font-weight:600; font-size:1.2rem; margin-bottom:1.5rem;">
+                <span>Total</span>
+                <span id="cart-total">₦0.00</span>
+            </div>
+            <button class="cta-btn" style="width:100%;" onclick="checkout()">Secure Checkout</button>
+        </div>
+    </div>
+
+    <section class="section-padding" id="contact" style="background: #F4F1EE;">
+        <div class="contact-box">
+            <div>
+                <div id="store-status" class="status-tag"></div>
+                <h2 style="font-family:'Playfair Display'; font-size:2.5rem; margin-bottom:1.5rem;">Contact Concierge</h2>
+                <p><strong>Location:</strong> Ogun State, Nigeria</p>
+                <p><strong>Phone:</strong> +234 812 345 6789</p>
+                <br>
+                <div style="height: 200px; width: 100%; background: #ddd; border: 1px solid var(--gold);">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1014389.919379632!2d2.8441113264663584!3d6.726201633519894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103bc27943f72161%3A0xc47e337190013b0!2sOgun%20State!5e0!3m2!1sen!2sng!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <input type="text" placeholder="Your Name" required style="width:100%; padding:1rem; margin-bottom:1rem; border:1px solid #ddd;">
+                <input type="email" placeholder="Your Email" required style="width:100%; padding:1rem; margin-bottom:1rem; border:1px solid #ddd;">
+                <textarea placeholder="How can we help?" rows="5" required style="width:100%; padding:1rem; margin-bottom:1rem; border:1px solid #ddd;"></textarea>
+                <button type="submit" class="cta-btn" style="width:100%;">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="font-family:'Playfair Display'; color:var(--gold); margin-bottom: 1rem;">OLUSANYA</h2>
+        <p>© 2026 Olusanya Poultry Farm. Premium Agricultural Standards.</p>
+    </footer>
+
+    <a href="https://wa.me/2348123456789" class="whatsapp-link" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <script>
+        // VERIFIED IMAGE DATA
+        const products = [
+            { 
+                id: 1, name: "Broiler Chicken", price: 9500, 
+                img: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?q=80&w=800", 
+                desc: "Plump, organic-fed broiler chickens." 
+            },
+            { 
+                id: 2, name: "Eggs (1 Crate)", price: 4500, 
+                img: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?q=80&w=800", 
+                desc: "30 fresh jumbo eggs collected daily." 
+            },
+            { 
+                id: 3, name: "Pasture Goat", price: 48000, 
+                img: "https://images.unsplash.com/photo-1524024973431-2ad916746881?q=80&w=800", 
+                desc: "Naturally raised, healthy farm goats." 
+            },
+            { 
+                id: 4, name: "Heritage Cow", price: 420000, 
+                img: "https://images.unsplash.com/photo-1546445317-29f4545e9d53?q=80&w=800", 
+                desc: "Large grass-fed cow, premium breed." 
+            },
+            { 
+                id: 5, name: "Farm Duck", price: 15000, 
+                img: "https://images.unsplash.com/photo-1555848962-6e79363ec58f?q=80&w=800", 
+                desc: "Succulent, heritage-breed farm ducks." 
+            }
+        ];
+
+        const productList = document.getElementById('product-list');
+        products.forEach(p => {
+            productList.innerHTML += `
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="${p.img}" alt="${p.name}" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <span class="price">₦${p.price.toLocaleString()}</span>
+                        <p style="font-size:0.85rem; color:#666; margin-bottom:1.5rem;">${p.desc}</p>
+                        <button class="add-btn" onclick="addToCart(${p.id})">Add to Basket</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Slideshow
+        let cur = 0; const slides = document.querySelectorAll('.slide');
+        setInterval(() => { slides[cur].classList.remove('active'); cur = (cur+1)%slides.length; slides[cur].classList.add('active'); }, 5000);
+
+        // Scroll Observer
+        const obs = new IntersectionObserver((es) => { es.forEach(e => { if(e.isIntersecting) e.target.classList.add('reveal'); }); }, {threshold: 0.1});
+        document.querySelectorAll('.product-card').forEach(c => obs.observe(c));
+
+        // Cart
+        let cart = [];
+        function toggleCart() { document.getElementById('cart-sidebar').classList.toggle('open'); }
+        function addToCart(id) {
+            const p = products.find(x => x.id === id);
+            const inC = cart.find(x => x.id === id);
+            if(inC) inC.qty++; else cart.push({...p, qty: 1});
+            updateUI();
+            if(!document.getElementById('cart-sidebar').classList.contains('open')) toggleCart();
+        }
+        function updateUI() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+            const countEl = document.getElementById('cart-count');
+            container.innerHTML = ""; let total = 0; let count = 0;
+            cart.forEach(i => {
+                total += (i.price * i.qty); count += i.qty;
+                container.innerHTML += `<div class="cart-item"><div><strong>${i.name}</strong><br>${i.qty} x ₦${i.price.toLocaleString()}</div><button onclick="rem(${i.id})" style="border:none; color:red; cursor:pointer;">Remove</button></div>`;
+            });
+            totalEl.innerText = `₦${total.toLocaleString()}`; countEl.innerText = count;
+        }
+        function rem(id) { cart = cart.filter(x => x.id !== id); updateUI(); }
+        function checkout() { if(cart.length > 0) alert("Redirecting to payment..."); else alert("Cart empty!"); }
+
+        // Status
+        const h = new Date().getHours();
+        const sTag = document.getElementById('store-status');
+        if(h >= 8 && h < 18) { sTag.innerText = "● Open Now"; sTag.className = "status-tag open-tag"; }
+        else { sTag.innerText = "● Closed Now"; sTag.className = "status-tag closed-tag"; }
+    </script>
+</body>
+</html>
